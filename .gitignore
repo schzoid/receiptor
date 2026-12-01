@@ -1,0 +1,73 @@
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# .NET / C#
+**/bin/
+**/obj/
+.vs/
+*.user
+backend/appsettings.json
+
+# Frontend
+**/node_modules/
+**/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Machine Learning Models
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pdparams
+*.pkl
+*.joblib
+
+# Datasets
+**/sample-data/
+**/datasets/
+
+# Generated Files
+**/outputs/
+**/results/
+*.log
+
+# System Files
+.DS_Store
+Thumbs.db
+
+/notlar.txt
+
+# .NET Local Configuration
+**/appsettings.Development.json
+**/appsettings.Production.json
+
+# Jupyter Notebook
+**/.ipynb_checkpoints/
+
+# Machine Learning Training
+**/checkpoints/
+**/runs/
+
+# Local Database Files
+*.sqlite
+*.sqlite3
+
+# OCR Debug and Experiment Outputs
+/python-service/ocr_debug*.json
+/python-service/predictions*.json
+/python-service/ocr_orientation_results.json
+/python-service/ml_pair_cv_predictions.json
+/python-service/receipt_errors.csv
