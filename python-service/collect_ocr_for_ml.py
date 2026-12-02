@@ -10,7 +10,7 @@ The 30 receipts used in earlier experiments can be kept out of training with
 --exclude-debug. Unlike paddle_test.py, this does not run the rule-based parser.
 It stores only the OCR observation, not a reference label or a prediction.
 
-It uses the installed PaddleOCR v6 on CPU and requires no external API.
+It uses the installed PaddleOCR v6 on CPU or GPU and requires no external API.
 Existing output is loaded and resumed; a temporary file is atomically renamed
 at each checkpoint. Interrupting with Ctrl+C saves the current progress.
 """
@@ -72,6 +72,7 @@ def main():
                         help="Optional smoke-test cap; omit for the full dataset")
     parser.add_argument("--checkpoint-every", type=int, default=10)
     parser.add_argument("--doc-orientation", choices=["on", "off"], default="on")
+    parser.add_argument("--device", type=str, default="cpu")
     args = parser.parse_args()
 
     if args.checkpoint_every < 1:
@@ -121,7 +122,7 @@ def main():
     ocr = PaddleOCR(
         ocr_version="PP-OCRv6",
         lang="tr",
-        device="cpu",
+        device=args.device,
         use_doc_orientation_classify=args.doc_orientation == "on",
         use_doc_unwarping=False,
         use_textline_orientation=False,
