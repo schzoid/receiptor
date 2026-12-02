@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 
-IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".tif", ".bmp"}
 
 
 def make_entries(payload):
